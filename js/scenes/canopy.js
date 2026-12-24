@@ -72,9 +72,14 @@
       stop() {
         if (!running) return;
         running = false;
-        // Pause Fernhollow's loop/sound instead of destroying the 3D scene so returning is instant!
+        // Reset hover state and pause Fernhollow's loop/sound instead of destroying the 3D scene
+        post({ type: 'sanctuary-hover', active: false });
         post({ type: 'sanctuary-pause', paused: true });
         post({ type: 'sanctuary-sound', on: false });
+      },
+      setHover(active) {
+        if (!running) return;
+        post({ type: 'sanctuary-hover', active: !!active });
       },
       prewarm() {
         ensureLoaded();

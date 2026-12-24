@@ -181,9 +181,26 @@
     });
   }
 
+  const canopyDock = document.querySelector('.canopy-dock');
+  if (canopyDock) {
+    canopyDock.addEventListener('pointerenter', () => {
+      if (currentScene === 'canopy' && controllers.canopy.setHover) {
+        controllers.canopy.setHover(true);
+      }
+    }, { passive: true });
+    canopyDock.addEventListener('pointerleave', () => {
+      if (controllers.canopy.setHover) {
+        controllers.canopy.setHover(false);
+      }
+    }, { passive: true });
+  }
+
   document.querySelectorAll('[data-go]').forEach(btn => {
     const target = btn.getAttribute('data-go');
     btn.addEventListener('pointerenter', () => {
+      if (currentScene === 'canopy' && controllers.canopy.setHover) {
+        controllers.canopy.setHover(true);
+      }
       if (target && controllers[target] && controllers[target].preloadMetadata) {
         controllers[target].preloadMetadata();
       }
@@ -192,6 +209,7 @@
       }
     }, { passive: true });
     btn.addEventListener('click', () => {
+      if (controllers.canopy.setHover) controllers.canopy.setHover(false);
       if (target) activateScene(target, true);
     });
   });

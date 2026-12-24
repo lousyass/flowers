@@ -516,6 +516,22 @@ window.addEventListener('message',function(ev){
   if(!ev.data||typeof ev.data!=='object')return;
   if(ev.data.type==='sanctuary-pause'){
     window.__pPaused = !!ev.data.paused;
+    if(window.__pPaused && window.__sanctuaryHover){
+      window.__sanctuaryHover = false;
+      try{ valley.stopHoverTransition(); }catch(_){}
+      if(window.__setGust) window.__setGust(0);
+    }
+    return;
+  }
+  if(ev.data.type==='sanctuary-hover'){
+    const on = !!ev.data.active;
+    if(window.__sanctuaryHover === on) return;
+    window.__sanctuaryHover = on;
+    try{
+      if(on) valley.startHoverTransition();
+      else valley.stopHoverTransition();
+    }catch(_){}
+    if(window.__setGust) window.__setGust(on ? 1 : 0);
     return;
   }
   if(ev.data.type==='sanctuary-sound'){
@@ -570,6 +586,7 @@ go.addEventListener('pointerleave',()=>valley.stopHoverTransition());
   addEventListener('resize', resize); resize();
   addEventListener('pointermove', e => { mx = e.clientX / W; my = e.clientY / H; }, { passive: true });
   const go = document.getElementById('go');
+  window.__setGust = v => { gustT = v ? 1 : 0; };
   if (go) { go.addEventListener('mouseenter', () => { gustT = 1; }); go.addEventListener('mouseleave', () => { gustT = 0; }); }
   const ui = document.getElementById('ui');
   function frame(now) {
