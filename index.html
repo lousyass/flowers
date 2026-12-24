@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A quiet nocturnal sanctuary of luminous flowers, drifting light, and living WebGL blooms.">
+  <title>Nocturnal Garden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e8c4d4' opacity='0.85'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e8c4d4' stroke-opacity='0.35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="app" class="app" data-stage="entry">
+    <!-- Persistent ambient glow & iris transition veil -->
+    <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
+    <div id="bloom-flash" class="bloom-flash" aria-hidden="true"></div>
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Subtle persistent top controls (sound + canopy pill when inside a realm) -->
+    <header class="hud-top" aria-label="Sanctuary controls">
+      <button id="home-chip" class="glass-pill hud-home" type="button" aria-label="Return to Canopy">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span>Canopy</span>
+      </button>
+      <div class="hud-top-right">
+        <span id="realm-indicator" class="realm-indicator" aria-live="polite"></span>
+        <button id="sound-toggle" class="glass-icon" type="button" aria-pressed="false" aria-label="Toggle ambient sound" title="Ambient sound">
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="22" y1="9" x2="16" y2="15"/>
+            <line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- STAGE 1: THE ENTRY — PURE FULL-BLEED AUREVON VIDEO -->
+    <section id="scene-entry" class="scene scene-entry is-active" data-scene="entry" aria-label="The Entry">
+      <video id="video-entry" class="realm-video entry-video" muted loop playsinline preload="auto" disablepictureinpicture
+        data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260819_212700_3bb9329b-5c50-4257-a09b-ca85cf3654a3.mp4"></video>
+      <canvas id="fallback-entry" class="scene-canvas video-fallback" aria-hidden="true"></canvas>
+      <div class="entry-scrim" aria-hidden="true"></div>
+      <div class="entry-overlay">
+        <p class="entry-eyebrow">Pause here for a moment.</p>
+        <h1 class="entry-title">Something quiet is waiting<br>on the other side.</h1>
+        <button id="open-door-btn" class="entry-cta" type="button">
+          <span class="entry-cta-glow" aria-hidden="true"></span>
+          <span class="entry-cta-label">Step inside</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: THE CANOPY HUB — REAL FERNHOLLOW WEBGL VALLEY -->
+    <section id="scene-canopy" class="scene scene-canopy" data-scene="canopy" aria-label="The Canopy Hub">
+      <iframe id="iframe-canopy" class="canopy-iframe" title="Nocturnal Wisteria Canopy"
+        data-src="./scenes/fernhollow.html" allow="autoplay"></iframe>
+      <div id="canopy-loader" class="guardian-loader" aria-live="polite">
+        <span class="loader-ring" aria-hidden="true"></span>
+        <span>Entering the canopy…</span>
+      </div>
+      <div class="canopy-vignette" aria-hidden="true"></div>
+      <div class="canopy-hero">
+        <p class="canopy-eyebrow">Take your time. Nowhere else to be.</p>
+        <h2 class="canopy-title">Step quietly—<br><em>something is blooming inside.</em></h2>
+      </div>
+      <nav class="canopy-dock" aria-label="Explore the ten realms">
+        <div class="dock-scroll">
+          <button class="dock-item" type="button" data-go="jellyfish">
+            <span class="dock-num">I</span>
+            <span class="dock-name">Ethereal Jellyfish</span>
+          </button>
+          <button class="dock-item" type="button" data-go="butterflies">
+            <span class="dock-num">II</span>
+            <span class="dock-name">Butterfly Horizon</span>
+          </button>
+          <button class="dock-item" type="button" data-go="ember">
+            <span class="dock-num">III</span>
+            <span class="dock-name">Ember Mosaic</span>
+          </button>
+          <button class="dock-item" type="button" data-go="golden-bloom">
+            <span class="dock-num">IV</span>
+            <span class="dock-name">Golden Bloom</span>
+          </button>
+          <button class="dock-item" type="button" data-go="currents">
+            <span class="dock-num">V</span>
+            <span class="dock-name">Drifting Currents</span>
+          </button>
+          <button class="dock-item" type="button" data-go="meadow">
+            <span class="dock-num">VI</span>
+            <span class="dock-name">Luminous Meadow</span>
+          </button>
+          <button class="dock-item" type="button" data-go="starlight">
+            <span class="dock-num">VII</span>
+            <span class="dock-name">Starlight Lotus</span>
+          </button>
+          <button class="dock-item" type="button" data-go="white-lilies">
+            <span class="dock-num">VIII</span>
+            <span class="dock-name">Moonlit Lilies</span>
+          </button>
+          <button class="dock-item" type="button" data-go="lily-pond">
+            <span class="dock-num">IX</span>
+            <span class="dock-name">Stargazer Pond</span>
+          </button>
+          <button class="dock-item dock-item-climax" type="button" data-go="guardian">
+            <span class="dock-num">X</span>
+            <span class="dock-name">The Guardian</span>
+          </button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- REALM 1: ETHEREAL JELLYFISH -->
+    <section id="scene-jellyfish" class="scene scene-video" data-scene="jellyfish" aria-label="Ethereal Jellyfish">
+      <video id="video-jellyfish" class="realm-video" muted loop playsinline preload="none" disablepictureinpicture
+        data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260813_115057_94c3699b-0fd1-4124-bcf3-3626bb8c1f77.mp4"></video>
+      <canvas id="fallback-jellyfish" class="scene-canvas video-fallback" aria-hidden="true"></canvas>
+      <div class="video-scrim" aria-hidden="true"></div>
+      <div class="realm-caption">
+        <span class="realm-numeral">I · Ethereal Jellyfish</span>
+        <p class="realm-quote">Drift slowly. Let the quiet find you.</p>
+      </div>
+    </section>
+
+    <!-- REALM 2: BUTTERFLY HORIZON -->
+    <section id="scene-butterflies" class="scene scene-video" data-scene="butterflies" aria-label="Butterfly Horizon">
+      <video id="video-butterflies" class="realm-video" muted loop playsinline preload="none" disablepictureinpicture
+        data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260717_120352_eb988725-1351-43b3-8095-16e4a1005e3d.mp4"></video>
+      <canvas id="fallback-butterflies" class="scene-canvas video-fallback" aria-hidden="true"></canvas>
+      <div class="video-scrim" aria-hidden="true"></div>
+      <div class="realm-caption">
+        <span class="realm-numeral">II · Butterfly Horizon</span>
+        <p class="realm-quote">Where the light lingers just a little longer.</p>
+      </div>
+    </section>
+
+    <!-- REALM 3: EMBER MOSAIC BLOOM -->
+    <section id="scene-ember" class="scene scene-video" data-scene="ember" aria-label="Ember Mosaic Bloom">
+      <video id="video-ember" class="realm-video" muted loop playsinline preload="none" disablepictureinpicture
+        data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_064556_051587f1-74a1-4336-8c05-4dde3594ed05.mp4"></video>
+      <canvas id="fallback-ember" class="scene-canvas video-fallback" aria-hidden="true"></canvas>
+      <div class="video-scrim" aria-hidden="true"></div>
+      <div class="realm-caption">
+        <span class="realm-numeral">III · Ember Mosaic Bloom</span>
+        <p class="realm-quote">Warmth, gathered petal by petal.</p>
+      </div>
+    </section>
+
+    <!-- REALM 4: GOLDEN BLOOM (pure golden flower video from Max Reed Portfolio) -->
+    <section id="scene-golden-bloom" class="scene scene-video" data-scene="golden-bloom" aria-label="Golden Bloom">
+      <video id="video-golden-bloom" class="realm-video" muted loop playsinline preload="none" disablepictureinpicture
+        data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260507_153148_d7a3e1dd-e5d0-4ce6-8306-00d7522ecc44.mp4"></video>
+      <canvas id="fallback-golden-bloom" class="scene-canvas video-fallback" aria-hidden="true"></canvas>
+      <div class="video-scrim" aria-hidden="true"></div>
+      <div class="realm-caption">
+        <span class="realm-numeral">IV · Golden Bloom</span>
+        <p class="realm-quote">Light held softly in every golden vein.</p>
+      </div>
+    </section>
+
+    <!-- REALM 5: DRIFTING CURRENTS (pure full-bleed video from Flowpath / Waving OS) -->
+    <section id="scene-currents" class="scene scene-video" data-scene="currents" aria-label="Drifting Currents">
+      <video id="video-currents" class="realm-video" muted loop playsinline preload="none" disablepictureinpicture
+        data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260703_053131_1ec3dd1c-d627-44fb-ab20-6e1fce41b0d5.mp4"></video>
+      <canvas id="fallback-currents" class="scene-canvas video-fallback" aria-hidden="true"></canvas>
+      <div class="video-scrim" aria-hidden="true"></div>
+      <div class="realm-caption">
+        <span class="realm-numeral">V · Drifting Currents</span>
+        <p class="realm-quote">Have a wonderful day—let the quiet carry you gently.</p>
+      </div>
+    </section>
+
+    <!-- REALM 6: LUMINOUS MEADOW -->
+    <section id="scene-meadow" class="scene" data-scene="meadow" aria-label="Luminous Meadow">
+      <canvas id="canvas-meadow" class="scene-canvas" aria-hidden="true"></canvas>
+      <div class="realm-caption">
+        <span class="realm-numeral">VI · Luminous Meadow</span>
+        <p class="realm-quote">Touch the dark and watch it bloom—still not as bright as you.</p>
+        <span class="realm-hint">Move or tap anywhere to awaken the blossoms</span>
+      </div>
+    </section>
+
+    <!-- REALM 7: STARLIGHT LOTUS -->
+    <section id="scene-starlight" class="scene" data-scene="starlight" aria-label="Starlight Lotus">
+      <canvas id="canvas-starlight" class="scene-canvas" aria-hidden="true"></canvas>
+      <div class="realm-caption">
+        <span class="realm-numeral">VII · Starlight Lotus</span>
+        <p class="realm-quote">A quiet bloom for a quiet moment.</p>
+        <span class="realm-hint">Move to tilt · click or scroll to open &amp; close petals</span>
+      </div>
+    </section>
+
+    <!-- REALM 8: MOONLIT WHITE LILIES -->
+    <section id="scene-white-lilies" class="scene" data-scene="white-lilies" aria-label="Moonlit White Lilies">
+      <canvas id="canvas-white-lilies" class="scene-canvas" aria-hidden="true"></canvas>
+      <div class="realm-caption">
+        <span class="realm-numeral">VIII · Moonlit White Lilies</span>
+        <p class="realm-quote">Saved the lilies for you—graceful, quiet, unmistakable.</p>
+        <span class="realm-hint">Drag gently to circle the lilies</span>
+      </div>
+    </section>
+
+    <!-- REALM 9: STARGAZER LILY POND -->
+    <section id="scene-lily-pond" class="scene" data-scene="lily-pond" aria-label="Stargazer Lily Pond">
+      <canvas id="canvas-lily-pond" class="scene-canvas" aria-hidden="true"></canvas>
+      <div class="realm-caption">
+        <span class="realm-numeral">IX · Stargazer Lily Pond</span>
+        <p class="realm-quote">Carry a little of this calm with you today.</p>
+        <span class="realm-hint">Click the water to send a ripple</span>
+      </div>
+    </section>
+
+    <!-- REALM 10: THE GUARDIAN OF RELEASE [CLIMAX] -->
+    <section id="scene-guardian" class="scene scene-guardian" data-scene="guardian" aria-label="The Guardian of Release">
+      <canvas id="canvas-guardian" class="scene-canvas" aria-hidden="true"></canvas>
+      <div id="guardian-loader" class="guardian-loader" aria-live="polite">
+        <span class="loader-ring" aria-hidden="true"></span>
+        <span>Gathering petals of light…</span>
+      </div>
+
+      <div class="guardian-selector" role="group" aria-label="Choose Guardian Form">
+        <span class="guardian-selector-label">Choose Form</span>
+        <div class="guardian-pills">
+          <button class="guardian-pill is-selected" type="button" data-form="celestial" aria-pressed="true">
+            <span class="swatch swatch-celestial" aria-hidden="true"></span>
+            <span>Celestial Aura</span>
+          </button>
+          <button class="guardian-pill" type="button" data-form="crimson" aria-pressed="false">
+            <span class="swatch swatch-crimson" aria-hidden="true"></span>
+            <span>Sovereign Crimson</span>
+          </button>
+          <button class="guardian-pill" type="button" data-form="lunar" aria-pressed="false">
+            <span class="swatch swatch-lunar" aria-hidden="true"></span>
+            <span>Lunar Veil</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="realm-caption realm-caption-guardian">
+        <span class="realm-numeral">X · The Guardian of Release</span>
+        <p id="guardian-quote" class="realm-quote">The Celestial Guardian—watching over the quiet of what is yet to come.</p>
+        <p class="realm-whisper">Even all of this isn't quite as gorgeous as you.</p>
+        <div class="guardian-actions">
+          <span class="realm-hint">Drag to orbit · double-click to bloom anew</span>
+          <button id="guardian-replay" class="glass-chip" type="button">Rebirth Bloom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent bottom realm navigation (shown on Realms I–X) -->
+    <footer id="realm-nav" class="realm-nav" aria-label="Realm navigation">
+      <button id="nav-prev" class="glass-pill nav-btn" type="button" aria-label="Previous realm">
+        <span aria-hidden="true">&larr;</span>
+        <span class="nav-label">Previous</span>
+      </button>
+      <button id="nav-canopy" class="glass-pill nav-btn nav-btn-center" type="button" aria-label="Back to Canopy">
+        <span class="nav-label">Back to Canopy</span>
+      </button>
+      <button id="nav-next" class="glass-pill nav-btn" type="button" aria-label="Next realm">
+        <span class="nav-label">Next</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="./js/utils.js" defer></script>
+  <script src="./js/audio.js" defer></script>
+  <script src="./js/scenes/entry.js" defer></script>
+  <script src="./js/scenes/canopy.js" defer></script>
+  <script src="./js/scenes/video-realms.js" defer></script>
+  <script src="./js/scenes/meadow.js" defer></script>
+  <script src="./js/scenes/starlight.js" defer></script>
+  <script src="./js/scenes/white-lilies.js" defer></script>
+  <script src="./js/scenes/lily-pond.js" defer></script>
+  <script src="./js/scenes/guardian.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
