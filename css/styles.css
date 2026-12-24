@@ -520,6 +520,36 @@ button:focus-visible {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
 }
 
+.canopy-explore-btn {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 26px;
+  padding: 11px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 238, 248, 0.30);
+  background: rgba(14, 8, 22, 0.50);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 248, 252, 0.94);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.52), 0 0 28px rgba(215, 165, 235, 0.14);
+  overflow: hidden;
+  transition: transform 0.32s var(--ease-silk), border-color 0.32s ease, box-shadow 0.32s ease, background 0.32s ease;
+}
+
+.canopy-explore-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: rgba(255, 238, 248, 0.60);
+  background: rgba(42, 22, 54, 0.68);
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.60), 0 0 44px rgba(235, 178, 242, 0.28);
+}
+
 /* Floating Glassmorphic 8-Destination Dock */
 .canopy-dock {
   position: absolute;
@@ -581,19 +611,19 @@ button:focus-visible {
 }
 
 .dock-item-climax {
-  background: linear-gradient(135deg, rgba(162, 74, 128, 0.26), rgba(92, 76, 168, 0.26));
-  border-color: rgba(242, 185, 212, 0.30);
-  box-shadow: 0 0 24px rgba(210, 125, 178, 0.14);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .dock-item-climax .dock-num {
-  color: var(--accent-gold);
+  color: rgba(245, 216, 158, 0.85);
 }
 
 .dock-item-climax:hover {
-  background: linear-gradient(135deg, rgba(196, 86, 146, 0.42), rgba(116, 94, 200, 0.42));
-  border-color: rgba(255, 214, 234, 0.56);
-  box-shadow: 0 0 32px rgba(232, 142, 196, 0.28);
+  background: linear-gradient(135deg, rgba(196, 86, 146, 0.32), rgba(116, 94, 200, 0.32));
+  border-color: rgba(255, 214, 234, 0.45);
+  box-shadow: 0 0 26px rgba(232, 142, 196, 0.22);
 }
 
 /* ==========================================================================

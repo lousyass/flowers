@@ -27,6 +27,7 @@
   const navCanopy = document.getElementById('nav-canopy');
   const navNext = document.getElementById('nav-next');
   const openDoorBtn = document.getElementById('open-door-btn');
+  const canopyExploreBtn = document.getElementById('canopy-explore-btn');
   const guardianQuote = document.getElementById('guardian-quote');
   const guardianReplay = document.getElementById('guardian-replay');
   const guardianPills = Array.from(document.querySelectorAll('.guardian-pill'));
@@ -124,6 +125,9 @@
     }
 
     currentScene = id;
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
     const nextEl = document.getElementById('scene-' + id);
     if (nextEl) nextEl.classList.add('is-active');
 
@@ -182,6 +186,32 @@
   }
 
   const canopyDock = document.querySelector('.canopy-dock');
+  let lastRandomRealm = null;
+
+  function exploreRandomRealm() {
+    const pool = REALM_IDS.length > 1
+      ? REALM_IDS.filter(id => id !== lastRandomRealm)
+      : REALM_IDS;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    lastRandomRealm = pick;
+    if (controllers.canopy.setHover) controllers.canopy.setHover(false);
+    activateScene(pick, true);
+  }
+
+  if (canopyExploreBtn) {
+    canopyExploreBtn.addEventListener('pointerenter', () => {
+      if (currentScene === 'canopy' && controllers.canopy.setHover) {
+        controllers.canopy.setHover(true);
+      }
+    }, { passive: true });
+    canopyExploreBtn.addEventListener('pointerleave', () => {
+      if (controllers.canopy.setHover) {
+        controllers.canopy.setHover(false);
+      }
+    }, { passive: true });
+    canopyExploreBtn.addEventListener('click', exploreRandomRealm);
+  }
+
   if (canopyDock) {
     canopyDock.addEventListener('pointerenter', () => {
       if (currentScene === 'canopy' && controllers.canopy.setHover) {
