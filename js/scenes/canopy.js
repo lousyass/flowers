@@ -8,7 +8,7 @@
 
   S.scenes.canopy = function createCanopyScene(iframeEl, opts) {
     const loaderEl = opts && opts.loaderEl ? opts.loaderEl : null;
-    const src = (iframeEl && iframeEl.getAttribute('data-src')) || './scenes/fernhollow.html';
+    const src = (iframeEl && iframeEl.getAttribute('data-src')) || './scenes/fernhollow.html?v=3';
     let running = false;
     let isLoaded = false;
     let isReady = false;

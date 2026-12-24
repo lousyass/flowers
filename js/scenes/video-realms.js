@@ -209,7 +209,6 @@
         painter.resize();
         attachSourceIfNeeded();
         videoEl.play().catch(() => {});
-        if (!videoReady) startLoop();
       },
       stop() {
         if (!running) return;

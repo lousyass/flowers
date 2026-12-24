@@ -29,7 +29,7 @@
       const rng = makeRng(0x3a6f1d);
       const rr = (a, b) => a + (b - a) * rng();
       const gauss = () => Math.sqrt(-2 * Math.log(rng() + 1e-9)) * Math.cos(TAU * rng());
-      const Q = isMobileLike() ? 0.36 : 0.62;
+      const Q = isMobileLike() ? 0.30 : 0.48;
       const DENSITY = 68000 * Q;
       const dens = area => Math.max(180, Math.round(area * DENSITY));
 
@@ -262,7 +262,7 @@
           if(kind>2.5) col+=vec3(1.0,0.98,0.92)*(0.5+0.5*sin(uT*3.0+seed*50.0))*0.65;
           vCol=col/(1.0+0.16*col);
           vec4 vp=uView*vec4(p,1.0);
-          gl_PointSize=max(1.5,uPx*0.0092/(-vp.z));
+          gl_PointSize=max(1.6,uPx*0.0108/(-vp.z));
           gl_Position=uProj*vp;
         }`;
       const FS = `precision mediump float; varying vec3 vCol; void main(){ vec2 d=gl_PointCoord*2.0-1.0; float r2=dot(d,d); if(r2>1.0) discard; gl_FragColor=vec4(vCol*(1.0-0.2*r2),1.0); }`;

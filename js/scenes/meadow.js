@@ -15,7 +15,7 @@
 
     // Rich depth-sorted field of nocturnal luminous blossoms
     const flowers = [];
-    const COUNT = mobile ? 95 : 155;
+    const COUNT = mobile ? 75 : 118;
     const HUES = [285, 312, 336, 352, 245, 38]; // violet, orchid, rose, blush, periwinkle, warm gold
     for (let i = 0; i < COUNT; i++) {
       const z = Math.pow(rng(), 0.72); // 0 = distant horizon, 1 = foreground

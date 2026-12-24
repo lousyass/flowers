@@ -147,7 +147,6 @@
         resize();
         attachSource();
         if (videoEl) videoEl.play().catch(() => {});
-        if (!videoReady) startFallbackLoop();
       },
       stop() {
         if (!running) return;
