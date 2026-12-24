@@ -182,8 +182,16 @@
   }
 
   document.querySelectorAll('[data-go]').forEach(btn => {
+    const target = btn.getAttribute('data-go');
+    btn.addEventListener('pointerenter', () => {
+      if (target && controllers[target] && controllers[target].preloadMetadata) {
+        controllers[target].preloadMetadata();
+      }
+      if (target === 'guardian' && controllers.guardian.prebuild) {
+        controllers.guardian.prebuild();
+      }
+    }, { passive: true });
     btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-go');
       if (target) activateScene(target, true);
     });
   });
@@ -268,4 +276,20 @@
     if (entryEl) entryEl.classList.remove('is-active');
   }
   activateScene(initial, false);
+
+  // Smart idle prewarming so transitions feel instant without blocking initial load
+  const idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 600); };
+  setTimeout(() => {
+    idle(() => {
+      if (currentScene === 'entry' && controllers.canopy && controllers.canopy.prewarm) {
+        controllers.canopy.prewarm();
+      }
+    });
+  }, 1400);
+  setTimeout(() => {
+    idle(() => {
+      if (controllers.jellyfish && controllers.jellyfish.preloadMetadata) controllers.jellyfish.preloadMetadata();
+      if (controllers.butterflies && controllers.butterflies.preloadMetadata) controllers.butterflies.preloadMetadata();
+    });
+  }, 3500);
 })(window);

@@ -29,6 +29,10 @@
 
     function attachSource() {
       if (!videoEl || videoLoaded) return;
+      if (videoEl.getAttribute('src')) {
+        videoLoaded = true;
+        return;
+      }
       const src = videoEl.getAttribute('data-src');
       if (!src) return;
       videoLoaded = true;
@@ -36,15 +40,38 @@
       videoEl.load();
     }
 
+    function stopFallbackLoop() {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+
+    function startFallbackLoop() {
+      if (!running || raf || videoReady) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+
     if (videoEl) {
+      if (videoEl.readyState >= 2) {
+        videoReady = true;
+        videoEl.classList.add('is-ready');
+      }
       videoEl.addEventListener('canplay', () => {
         videoReady = true;
         videoEl.classList.add('is-ready');
         if (running) videoEl.play().catch(() => {});
       });
+      videoEl.addEventListener('playing', () => {
+        videoReady = true;
+        videoEl.classList.add('is-ready');
+        stopFallbackLoop();
+      });
+      videoEl.addEventListener('waiting', () => {
+        if (!videoReady) startFallbackLoop();
+      });
       videoEl.addEventListener('error', () => {
         videoReady = false;
         videoEl.classList.remove('is-ready');
+        startFallbackLoop();
       });
     }
 
@@ -82,12 +109,13 @@
     }
 
     function frame(now) {
-      if (!running) return;
+      if (!running || (videoReady && videoEl && !videoEl.paused)) {
+        raf = 0;
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
-      if (!videoReady || !videoEl || videoEl.paused || videoEl.readyState < 2) {
-        drawFallback(dt);
-      }
+      drawFallback(dt);
       raf = requestAnimationFrame(frame);
     }
 
@@ -119,13 +147,12 @@
         resize();
         attachSource();
         if (videoEl) videoEl.play().catch(() => {});
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
+        if (!videoReady) startFallbackLoop();
       },
       stop() {
         if (!running) return;
         running = false;
-        cancelAnimationFrame(raf);
+        stopFallbackLoop();
         if (videoEl) {
           try { videoEl.pause(); } catch (_) {}
         }

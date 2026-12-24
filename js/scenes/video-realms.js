@@ -162,28 +162,43 @@
       videoEl.load();
     }
 
+    function stopLoop() {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+
+    function startLoop() {
+      if (!running || raf || videoReady) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+
     videoEl.addEventListener('canplay', () => {
       videoReady = true;
       videoEl.classList.add('is-ready');
-      if (running) {
-        videoEl.play().catch(() => {});
-      }
+      if (running) videoEl.play().catch(() => {});
+    });
+
+    videoEl.addEventListener('playing', () => {
+      videoReady = true;
+      videoEl.classList.add('is-ready');
+      stopLoop();
     });
 
     videoEl.addEventListener('error', () => {
       videoReady = false;
       videoEl.classList.remove('is-ready');
+      startLoop();
     });
 
     function frame(now) {
-      if (!running) return;
+      if (!running || (videoReady && !videoEl.paused)) {
+        raf = 0;
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
       T += dt;
-      // Only spend canvas cycles if the video isn't actively displaying
-      if (!videoReady || videoEl.paused || videoEl.readyState < 2) {
-        painter.draw(T, dt);
-      }
+      painter.draw(T, dt);
       raf = requestAnimationFrame(frame);
     }
 
@@ -193,22 +208,22 @@
         running = true;
         painter.resize();
         attachSourceIfNeeded();
-        if (videoReady) {
-          videoEl.play().catch(() => {});
-        } else {
-          // Kick play attempt in case buffered
-          videoEl.play().catch(() => {});
-        }
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
+        videoEl.play().catch(() => {});
+        if (!videoReady) startLoop();
       },
       stop() {
         if (!running) return;
         running = false;
-        cancelAnimationFrame(raf);
+        stopLoop();
         try {
           videoEl.pause();
         } catch (_) {}
+      },
+      preloadMetadata() {
+        if (!videoLoaded) {
+          videoEl.preload = 'metadata';
+          attachSourceIfNeeded();
+        }
       },
       resize() {
         painter.resize();

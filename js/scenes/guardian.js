@@ -135,8 +135,8 @@
       const qParam = parseFloat(params.get('q'));
       const Q = !isNaN(qParam)
         ? clamp(qParam, 0.25, 1.5)
-        : (isMobileLike() ? 0.34 : 0.72);
-      const DENSITY = 76000 * Q;
+        : (isMobileLike() ? 0.28 : 0.54);
+      const DENSITY = 70000 * Q;
       const dens = area => Math.max(180, Math.round(area * DENSITY));
 
       const rng = makeRng(0x1f2e3d4c);
@@ -673,7 +673,7 @@
           vCol=col;
           vec4 vp=uView*vec4(p,1.0);
           float sz=(kind>2.5?0.78:kind>1.5?0.95:1.0)*(0.85+0.3*h11(seed*5.5))*(0.35+0.65*e);
-          gl_PointSize=max(1.5,uPx*sz*0.0090/max(0.5,-vp.z));
+          gl_PointSize=max(1.6,uPx*sz*0.0102/max(0.5,-vp.z));
           gl_Position=uProj*vp;
         }`;
       const FS = `
@@ -1031,6 +1031,9 @@
       resize,
       setForm,
       replayBloom,
+      prebuild() {
+        if (!built && !building && gl) buildGeometry();
+      },
       getForm() { return activeForm; }
     };
   };
